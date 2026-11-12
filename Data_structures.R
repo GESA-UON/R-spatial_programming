@@ -2,7 +2,7 @@
 ===============DATA STRUCTURES=====================
 The most essential data structures used in R include: 
   
-  Vectors
+Vectors
 Lists
 Dataframes
 Matrices
@@ -11,14 +11,18 @@ Factors
 Tibbles
 
 "
-#Vectors- one dimensional data structures
+
+# DATA STRUCTURES ####
+
+## 1. Vectors ####
+#- one dimensional data structures
 # Vectors(ordered collection of same data type)
 X <- c(1, 3, 5, 7, 8)
 
 # Printing those elements in console
 print(X)
 
-#LIST
+## 2. List ####
 #These are also one-dimensional data structures. A list can be a list of
 #vectors, list of matrices, a list of characters and a list of functions and so on.
 empId <- c(1, 2, 3, 4)
@@ -32,7 +36,7 @@ empList <- list(empId, empName,numberOfEmp)
 
 print(empList)
 
-#DATAFRAMES
+## 3. Dataframes ####
 Name <- c("Amiya", "Raj", "Asish")
 
 Language <- c("R", "Python", "Java")
@@ -43,7 +47,7 @@ df <- data.frame(Name, Language, Age)
 
 print(df)
 
-#MATRICES
+## 4. Matrices ####
 A = matrix(
   c(1, 2, 3, 4, 5, 6, 7, 8, 9), 
   nrow = 3, ncol = 3,  
@@ -52,7 +56,7 @@ A = matrix(
 
 print(A)
 
-#ARRAYS
+## 5. Arrays ####
 A = array(
   c(1, 2, 3, 4, 5, 6, 7, 8),
   dim = c(2, 2, 2)                        
@@ -60,14 +64,14 @@ A = array(
 
 print(A)
 
-#FACTORS
+## 6. Factors ####
 # Creating factor using factor()
 fac = factor(c("Male", "Female", "Male",
                "Male", "Female", "Male", "Female"))
 
 print(fac)
 
-#TIBBLE
+## 7. TIBBLE ####
 install.packages("tidyverse")
 library(tibble)
 
@@ -81,14 +85,15 @@ my_data <- tibble(
 # Print the tibble
 print(my_data)
 
-#======================STRING CONVERSION==========================#
+# DATA STRUCTURE CONVERSION ####
+## 1. String Conversion ####
 str <- "Hi LeArn CodiNG"
 print(toupper(str))
 print(tolower(str))
 print(casefold(str, upper = TRUE))
 
 
-#R STRING FORMATTING
+### String formatting ####
 x <- 42
 y <- 3.14159
 result <- sprintf("The answer is %d, and pi is %.2f.", x, y)
@@ -208,14 +213,14 @@ print(empList[-3])
 cat("After Deleting sandeep from name\n")
 print(empList[[2]][-2])
 
-#CONVERTING LIST TO VECTORS
+## 2. Converting lists to vectors ####
 # Create lists.
 lst <- list(1:5)
 print(lst)
 vec <- unlist(lst)
 print(vec)
 
-#CONVERTING LIST TO MATRICES
+## 3. Converting lists to Matrices ####
 # Defining list
 lst1 <- list(list(1, 2, 3),
              list(4, 5, 6))
@@ -249,8 +254,8 @@ print(A)
 # filled by a single constant 5
 print(matrix(5, 3, 3)) 
 
-#CREATING DATAFRAME
-# creating a data frame
+# DATAFRAME ####
+## 1. creating a data frame ####
 friend.data <- data.frame(
   friend_id = c(1:5), 
   friend_name = c("Adee", "Juliana", 
@@ -259,16 +264,17 @@ friend.data <- data.frame(
   stringsAsFactors = FALSE
 )
 print(friend.data)
-# using str()
+
+## 2. using str() ####
 print(str(friend.data))
 # using summary()
 print(summary(friend.data)) 
 
-# Extracting friend_name column
+## 3. Extracting friend_name column ####
 result <- data.frame(friend.data$friend_name)
 print(result)
 
-# Expanding data frame
+## 4. Expanding data frame ####
 friend.data$location <- c("Nairobi", "Homabay", 
                           "Mombasa", "Wajir",
                           "Embu")
@@ -278,6 +284,8 @@ print(resultant)
 
 new_name = c(6,"Moses")
 friend.data <- rbind(friend.data,new_name)
+
+## 5. Acessing data in dataframes ####
 # Access Items using [] 
 friend.data[1]
 
@@ -287,12 +295,12 @@ friend.data[['friend_name']]
 # Access Items using $
 friend.data$friend_id
 
-# find out the number of rows and clumns
+# find out the number of rows and columns
 nrow(friend.data)
 ncol(friend.data)
 dim(friend.data)
 
-#USING RBIND AND CBIND
+## 6. Using rbind and cbind ####
 # Adding a new row for a new product
 New_Product <- c(104, "Sunglasses", 39.99, 40)
 Products <- rbind(Products, New_Product)
@@ -310,7 +318,7 @@ Discount <- c(5, 10, 8)  # New column values for discount
 Products <- cbind(Products, Discount)
 print(Products)
 
-#REMOVING A ROW IN A DF
+## 7. Removing a row in df ####
 install.packages("dplyr")
 library(dplyr)
 # Create a data frame

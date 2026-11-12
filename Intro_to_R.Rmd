@@ -2,10 +2,14 @@
 title: "Introduction to R"
 output: html_notebook
 author: Levis Kitonge
+editor_options: 
+  markdown: 
+    wrap: 72
 ---
 
 ## 1. Basic Syntax and Variables
-Here is how to print text and define variables. 
+
+Here is how to print text and define variables
 
 ```{r}
 #.....Printing my first code......#
@@ -30,3 +34,305 @@ myvar2 <- "John"
 # _my_var <- "John"
 # my_v@ar <- "John"
 # TRUE <- "John"
+```
+
+## 2. Strings and Math
+
+You can measure strings, concatenate them, and perform basic arithmetic
+
+```{r}
+#String length
+str <- "Hello World!"
+str
+nchar(str)
+
+#Combine Two Strings
+#Use the paste() function to merge/concatenate two strings:
+number1 <- "Hello"
+number2 <- "World"
+paste(number1,number2)
+cat("You can say: ",str)
+
+# Exercise: Write R program to add two numbers
+numb1 <- 8
+numb2 <- 4
+
+# Adding two numbers 
+sum <- numb1 + numb2 
+
+cat("The sum is", sum)
+```
+
+## 3. Boolean and Conditionals
+
+This section covers assignment operators, checking variables, and using
+if/else statements with logical AND/OR conditions.
+
+```{r}
+#Booleans (Logical Values)
+
+# Assignment operators
+my_var <- 3
+my_var <<- 3
+3 -> my_var
+
+ls() #ls() -To check for list of variables
+rm(sum) #rm()- To remove variables
+
+3 ->> my_var
+my_var # print my_var
+
+#===========IF STATMENTS==========#
+#if else statements
+a <- 200
+b <- 33
+
+if (b > a) {
+  print("b is greater than a")
+} else if (a == b) {
+  print("a and b are equal")
+} else {
+  print("a is greater than b")
+}
+
+#Nested if statments
+x <- 50
+
+if (x > 10) {
+  print("Above ten")
+  if (x > 20) {
+    print("and also above 20!")
+  } else {
+    print("but not above 20.")
+  }
+} else {
+  print("below 10.")
+}
+
+#-----------AND-----------#
+a <- 600
+b <- 33
+c <- 500
+
+if (a > b & c > a) {
+  print("Both conditions are true")
+}else{
+  "The condition is not true"
+}
+
+#---------------OR----------------------#
+a <- 200
+b <- 33
+c <- 500
+
+if (a > b | a > c) {
+  print("At least one of the conditions is true")
+} else{
+  "Both conditions are true"
+}
+
+```
+
+## 4. Loops
+
+Loops execute a block of code as long as a condition is met. R uses
+`while` and `for` loops.
+
+```{r}
+#=================LOOPS=========================#
+#While loops
+i <-1
+while (i<=6){
+  print(i)
+  i =i+1
+}
+
+val = 1 
+while (val <= 5 )  
+{  
+  print(val)  
+  val = val + 1 
+} 
+
+#..........Using Breaks......#
+i <- 0
+while (i <6) {
+  print(i)
+  i <- i + 1
+  if (i == 4) {
+    break
+  }
+}
+
+#..........Next.........#
+i <- 0
+while (i <= 6) {
+  i <- i + 1
+  if (i == 3) {
+    next
+  }
+  print(i)
+}
+
+#..........While and if statements........#
+dice <- 0
+while (dice<6){
+  dice =dice+1
+  if (dice<6){
+    print("No Yahtzee")
+  }else{
+    print("Yahtzee")
+  }
+}
+
+#For loops
+for (x in 1:10){
+  print(x)
+}
+
+fruits <- list("apple", "banana", "cherry")
+for (x in fruits) {
+  print(x)
+}
+
+dice <- c(1, 2, 3, 4, 5, 6)
+for (x in dice) {
+  print(x)
+}
+
+for (x in fruits) {
+  if (x == "cherry") {
+    break
+  }
+  print(x)
+}
+
+for (x in fruits) {
+  if (x == "banana") {
+    next
+  }
+  print(x)
+}
+
+#Nested loops
+adj <- list("red", "big", "tasty")
+fruits <- list("apple", "banana", "cherry")
+for (i in adj){
+  for (j in fruits){
+    print(paste(i,j))
+  }
+}
+```
+
+## 5. Functions
+
+Functions are blocks of code that run when called. They can accept
+arguments and return values.
+
+```{r}
+#Function
+my_function <- function() { 
+  print("Hello World!")
+}
+my_function()
+
+#Arguments
+my_Function <- function(fname,lname){
+  paste("My name is",fname,lname)
+}
+my_Function("Levis","Kitonge")
+
+#Default parameter value
+origin = function(country  = "Kenya"){
+  paste("I am from ",country)
+}
+origin("Sweden")
+origin("Sudan")
+origin()
+
+#Return statement
+my_function = function(x,y){
+  return (x+y)
+}
+my_function(2,4)
+
+#Nested Functions
+addition <- function(x,y){
+  add <- x+y
+  return (add)
+}
+addition(addition(2,2),addition(3,3))
+
+outer_function <-function(x){
+  inner_function <- function(y){
+    a <- x+y
+    return(a)
+  }
+  return(inner_function)
+}
+output <- outer_function(4)
+output(5)
+
+#Global Variables
+txt <- "awesome"
+my_function <- function() {
+  paste("R is", txt)
+}
+my_function()
+
+#Local vs Global assignment
+txt <- "global variable"
+my_function <- function() {
+  txt = "fantastic"
+  paste("R is", txt)
+}
+my_function()
+txt 
+
+make.power <- function(n){
+  pow <- function(x){
+    x = x^n
+  }
+  pow
+}
+
+cube <- make.power(3)
+square <- make.power(2)
+print(cube(3))
+print(square(3))
+```
+
+## 6. User Input
+
+*Note: Interactive commands like `readline()` may pause execution in an
+R Markdown document until input is provided in the console.*
+
+```{r}
+# taking multiple inputs
+{
+  var1 = readline("Enter 1st number : ");
+  var2 = readline("Enter 2nd number : ");
+  var3 = readline("Enter 3rd number : ");
+  var4 = readline("Enter 4th number : ");
+}
+
+# converting each value
+var1 = as.integer(var1);
+var2 = as.integer(var2);
+var3 = as.integer(var3);
+var4 = as.integer(var4);
+
+# print the sum of the 4 number
+print(var1 + var2 + var3 + var4)
+
+# string input
+var1 = readline(prompt = "Enter your name : "); 
+
+# character input
+var2 = readline(prompt = "Enter any character : ");
+var2 = as.character(var2)
+
+# printing values
+print(var1)
+print(var2)
+```

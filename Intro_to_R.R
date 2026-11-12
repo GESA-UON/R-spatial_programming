@@ -1,5 +1,6 @@
 #.....Printing my first code......#
 print("Hello World")
+
 print("Hello World",quote = FALSE)
 
 
@@ -31,9 +32,9 @@ nchar(str)
 
 #Combine Two Strings
 #Use the paste() function to merge/concatenate two strings:
-number1 <- "Hello"
-number2 <- "World"
-paste(number1,number2)
+first_string <- "Hello"
+second_string <- "World"
+paste(first_string,second_string)
 cat("You can say: ",str)
 
 # Exercise: Write R program to add two numbers
@@ -41,9 +42,9 @@ numb1 <- 8
 numb2 <- 4
 
 # Adding two numbers 
-sum <- numb1 + numb2 
+sum_of_2 <- numb1 + numb2 
 
-cat("The sum is", sum)
+cat("The sum is", sum_of_2)
 
 
 #Booleans (Logical Values)
@@ -55,15 +56,17 @@ my_var <<- 3
 
 3 -> my_var
 ls()
-rm(sum)
+rm(sum_of_2)
 #ls() -To check for list of variables
 #rm()- To remove variables
 
 3 ->> my_var
 
 my_var # print my_var
+
 #===========IF STATMENTS==========#
 #if else statements
+
 a <- 200
 b <- 33
 
@@ -75,8 +78,30 @@ if (b > a) {
   print("a is greater than b")
 }
 
+f_name = "Levis"
+l_name = "Gitonge"
+
+if (f_name == "Levis" | l_name == "Kitonge"){
+  print("That's his correct name")
+} else{
+  print("I dont know who that is")
+}
+
+temperature = 25
+if (temperature < 10){
+  print("The weather is  very cold")
+} else if (temperature < 20){
+  print("The weather is cold")
+} else if (temperature < 30){
+  print("The weather is warm")
+} else{
+  print("The waether is hot")
+}
+
+
+
 #Nested if statments
-x <- 50
+x <- 5
 
 if (x > 10) {
   print("Above ten")
@@ -131,31 +156,37 @@ while (i<=6){
   i =i+1
 }
 #Note: remember to increment i, or else the loop will continue forever.
-val = 1 
+val = 2 
 # using while loop  
-while (val <= 5 )  
-{  
+while (val < 11){  
   # statements  
   print(val)  
-  val = val + 1 
+  val = val + 2 
 } 
+
+value = 5
+while (value >=1){
+  print(value)
+  value = value -1
+}
 #..........Using Breaks......#
 i <- 0
 while (i <6) {
-  
-  print(i)
   i <- i + 1
   
   if (i == 4) {
     break
   }
+  print(i)
 }
 
 #..........Next {continue in python}.........#
 i <- 0
 while (i <= 6) {
   
+  
   i <- i + 1
+  
   if (i == 3) {
     next
   }
@@ -191,8 +222,8 @@ for (x in 1:10){
 
 fruits <- list("apple", "banana", "cherry")
 
-for (x in fruits) {
-  print(x)
+for (fruit in fruits) {
+  print(fruit)
 }
 
 dice <- c(1, 2, 3, 4, 5, 6)
@@ -203,11 +234,11 @@ for (x in dice) {
 #The for loop does not require an indexing variable to set beforehand, 
 #like with while loops.
 
-for (x in fruits) {
-  if (x == "cherry") {
+for (fruit in fruits) {
+  if (fruit == "banana") {
     break
   }
-  print(x)
+  print(fruit)
 }
 #The loop will stop at "cherry" because we have chosen to finish the loop by
 #using the break statement when x is equal to "cherry" (x == "cherry").
@@ -239,6 +270,15 @@ for (i in adj){
   }
 }
 
+students = c("Geospatial", "Law","Bio Cheminstry")
+years = 1:4
+for (student in students){
+  for (year in years){
+    print(paste(student, year))
+  }
+}
+
+
 #Function
 
 #A function is a block of code which only runs when it is called.
@@ -264,7 +304,8 @@ my_function()
 my_Function <- function(fname,lname){
   paste("My name is",fname,lname)
 }
-my_Function("Levis","Kitonge")
+my_Function("Sabina","Mutua")
+my_Function("Wendy", "Adee")
 
 #Default parameter value
 origin = function(country  = "Kenya"){
@@ -276,10 +317,11 @@ origin()
 
 #Return statement
 #To let a function return a result, use the return() function:
-my_function = function(x,y){
+my_addition = function(x,y){
   return (x+y)
 }
-my_function(2,4)
+print(my_addition(2,4))
+print(my_addition(6,4))
 
 #Nested Functions
 #There are two ways to create a nested function:
@@ -370,7 +412,8 @@ print(square(3))
 
 # R program to illustrate
 # taking input from the user
-
+var1 = readline("Enter 1st number : ")
+var1 = as.numeric(var1)
 # taking multiple inputs
 # using braces 
 {
