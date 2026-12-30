@@ -1,6 +1,6 @@
 # R Spatial Programming
 
-Welcome to the **R Spatial Programming** repository, maintained by [GESA-UON]. This repository contains introductory materials, scripts, and tutorials designed to teach the fundamentals of R programming with a specific focus on geospatial data analysis.
+Welcome to the **R Spatial Programming** repository, maintained by [GESA-UON](https://github.com/GESA-UON). This repository contains introductory materials, scripts, and tutorials designed to teach the fundamentals of R programming with a specific focus on geospatial data analysis.
 
 ## 📖 Overview
 
